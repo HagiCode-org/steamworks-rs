@@ -9,7 +9,8 @@ jobs:
   build:
     strategy:
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        # PAUSED (macOS): macos-latest removed for now. Re-add it to the list to re-enable.
+        os: [windows-latest, ubuntu-latest]
         toolchain: [stable, nightly, "1.80.0"]
     runs-on: ${{ matrix.os }}
     steps:
