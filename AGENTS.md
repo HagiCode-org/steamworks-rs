@@ -19,9 +19,9 @@
 
 - Root `Cargo.toml` defines the workspace (`steamworks-sys` plus the examples).
 - Features of `steamworks`: `raw-bindings` (re-exports `steamworks_sys` as `steamworks::sys`), `image`, `serde`. `steamworks-sys` has `rebuild-bindings`, which needs `bindgen`.
-- CI (`.github/workflows/ci.yml`, Windows, Ubuntu and macOS, stable, nightly and 1.80.0): `cargo fmt --all -- --check` (Linux), `cargo build --lib`, then `cargo build --examples`. The examples step's `if:` is malformed, so do not rely on it as a gate. Ubuntu installs libudev, X11, GL and ALSA dev packages first.
+- CI (`.github/workflows/ci.yml`, Windows and Ubuntu, stable, nightly and 1.80.0; macOS was removed from the matrix and is paused): `cargo fmt --all -- --check` (Linux), `cargo build --lib`, then `cargo build --examples`. The examples step's `if:` is malformed, so do not rely on it as a gate. Ubuntu installs libudev, X11, GL and ALSA dev packages first.
 - CI does not run `cargo test`. Unit tests with `#[test]` exist in several `src/` modules (for example `error.rs`, `networking_types.rs`, `matchmaking.rs`); run them locally. Examples need a running Steam client.
-- Regenerate bindings with `.github/workflows/rebuild-bindings.yml` (`cargo build --features rebuild-bindings` in `steamworks-sys` with `STEAM_SDK_LOCATION=./lib/steam`) or the `Makefile` targets (`windows`, `linux`, `macos`, `local`). The full SDK upgrade is in `updating-steamworks-sdk-version.md`.
+- Regenerate bindings with `cargo build --features rebuild-bindings` in `steamworks-sys` with `STEAM_SDK_LOCATION=./lib/steam`, or the `Makefile` targets (`windows`, `linux`, `macos`, `local`). The `.github/workflows/rebuild-bindings.yml` workflow is no longer in this repo. The full SDK upgrade is in `updating-steamworks-sdk-version.md`.
 - `steamworks-sys/build.rs` links the Steam library from `$STEAM_SDK_LOCATION/redistributable_bin/<win64|linux64|osx>` (default `steamworks-sys/lib/steam`). At runtime the redistributable (`steam_api64.dll`, `libsteam_api.so`, `libsteam_api.dylib`) must be next to the executable.
 
 ## Conventions
