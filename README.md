@@ -90,9 +90,19 @@ fn main() {
 
 Workshop item dependencies: `UGC::add_dependency` and `UGC::remove_dependency` mark a published item as requiring another. They need no feature flag, and report the Steam result code (`UGCDependencyResult::result`, `1` is OK) rather than only success or failure.
 
+## Build and check
+Needs Rust 1.80.0 or newer (`rust-version` in [`Cargo.toml`](./Cargo.toml)). From the repository root, CI runs `cargo fmt --all -- --check` and `cargo build --lib`. On Ubuntu, install the libudev, X11, GL and ALSA development packages first (see [`.github/workflows/ci.yml`](./.github/workflows/ci.yml)).
+
+The example crates under [`examples/`](./examples) are separate workspace members and need a running Steam client. [`steam_appid.txt`](./steam_appid.txt) in the repository root is used when running them. CI does not run the unit tests, which are `#[test]` functions inside `src/`.
+
+## Layout
+* [`src/`](./src): the safe API, one module per Steam interface. `Client` is in [`src/lib.rs`](./src/lib.rs) and `Server` in [`src/server.rs`](./src/server.rs).
+* [`steamworks-sys/`](./steamworks-sys): raw FFI bindings and the build script that links the Steam redistributable.
+* [`examples/`](./examples): example crates.
+
 ## License
 Dual-licensed under [Apache](./LICENSE-APACHE) and
-[MIT](./LICENSE-MIT), as upstream, except for the files in [`steamworks-sys/lib/steam/`]
+[MIT](./LICENSE-MIT), as upstream, except for the Steamworks SDK files in [`steamworks-sys/lib/steam/`], which are not covered by this license.
 
 ## Help, I can't run my game!
 If you are seeing errors like `STATUS_DLL_NOT_FOUND`, `Image not found` etc. You are likely missing the Steamworks SDK Redistributable files. Steamworks-rs loads the SDK dynamically, so the libraries need to exist somewhere the operating system can find them. This is likely next to your game binary (.exe on windows). You can find the required files in the SDK release ZIP, under `lib\steam\redistributable_bin`. See #63 for further details
