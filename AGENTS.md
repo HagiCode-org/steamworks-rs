@@ -14,6 +14,7 @@
 - `examples/`: `chat-example`, `workshop`, `lobby`, `networking-messages`, `game-server` are workspace members. `achievements` contains only a Readme.
 - `steam_appid.txt` contains `480` (Spacewar), used when running examples. `rustfmt.toml` excludes `steamworks-sys`.
 - `updating-steamworks-sdk-version.md`: maintainer steps for SDK upgrades.
+- `.hagicode/project.yaml` declares the `local-hub-source` workflow form for the `hagicode-extend` skill kit.
 - `.github/workflows/ci.yml` is the CI. `.gitea/workflows/sync-main.yml` is a Gitea Actions workflow on the local hub: it fast-forwards GitHub's `main` to the hub's `main` on push to `main` and every 30 minutes.
 
 ## Build, test, run
