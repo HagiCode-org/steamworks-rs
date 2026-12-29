@@ -9,12 +9,14 @@ Introduction and guides for the Node.js side of this work: **https://steamworks.
 
 This is a fork of the upstream [steamworks-rs](https://github.com/Noxime/steamworks-rs). It exists mainly as the Rust layer of [HagiCode-org/steamworks.js](https://github.com/HagiCode-org/steamworks.js), which is itself a fork of [ceifa/steamworks.js](https://github.com/ceifa/steamworks.js) and vendors this repository as a git submodule. It is shaped for my own development work and for working with coding agents (see [AGENTS.md](./AGENTS.md)), not as a general replacement for upstream.
 
-Additions in this fork so far, all around Steam Workshop and callbacks:
+Additions in this fork so far:
 
 * `UpdateHandle::language`, wrapping `SteamAPI_ISteamUGC_SetItemUpdateLanguage`, to set a per-language title and description.
 * Additional Workshop previews: `num_additional_previews` and `get_additional_preview` on queries, and `UpdateHandle::add_preview_file` and `remove_preview` on updates.
 * Workshop item dependencies: `UGC::add_dependency` and `UGC::remove_dependency`.
 * Known game versions (Steam branches): `UpdateHandle::required_game_versions`, wrapping `SetRequiredGameVersions`, and `num_supported_game_versions`, `get_supported_game_version` and `supported_game_versions` on queries.
+* Workshop preview videos (`UpdateHandle::add_preview_video`), vote, favorite and playtime calls, and app dependencies: `UGC::add_app_dependency`, `remove_app_dependency` and `get_app_dependencies`.
+* Wider wrappers for Friends, Apps, Utils, User, RemoteStorage, Inventory, HTTP, NetworkingUtils, Timeline and UserStats (including achievement unlock times and global stats). Methods that need C function pointers or raw void pointers, and deprecated methods, are not wrapped.
 * `serde` support for callback payloads, behind the `serde` feature.
 
 Upstream structure is kept where possible, so changes can be contributed back. There is no promise of staying in step with upstream, and this fork is consumed through git or as a submodule, not from crates.io. If you want the general-purpose crate, use upstream. All credit for the original work goes to its authors. Both license files are kept as they were.

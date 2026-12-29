@@ -4,7 +4,7 @@
 
 - Rust bindings to the Steamworks SDK. Crate `steamworks` 0.12.2 wraps the raw FFI crate `steamworks-sys` 0.12.0. README: SDK 1.62, MSRV 1.80.0.
 - License: MIT / Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`). The SDK files under `steamworks-sys/lib/steam/` are excluded from that license.
-- This is the `HagiCode-org` personal fork of `Noxime/steamworks-rs` (the `repository` field in both `Cargo.toml` files points upstream; no `upstream` remote is configured here), shaped for agent use and the maintainer's own projects. The README's "About this fork" section lists the fork's additions: `UpdateHandle::language`, additional Workshop previews, item dependencies, known game versions and serde callback payloads, all in `src/ugc.rs` and the callback types. Keep upstream structure so changes can be contributed back.
+- This is the `HagiCode-org` personal fork of `Noxime/steamworks-rs` (the `repository` field in both `Cargo.toml` files points upstream; no `upstream` remote is configured here), shaped for agent use and the maintainer's own projects. The README's "About this fork" section lists the fork's additions: `UpdateHandle::language`, additional Workshop previews, item and app dependencies, known game versions, preview videos, user item actions and serde callback payloads (in `src/ugc.rs` and the callback types), plus wider wrappers for Friends, Apps, Utils, User, RemoteStorage, Inventory, HTTP, NetworkingUtils, Timeline and UserStats in their own modules. Keep upstream structure so changes can be contributed back.
 - Main consumer: `HagiCode-org/steamworks.js`, which vendors this repo as `vendor/steamworks-rs` with features `serde` and `raw-bindings`. Push changes here before bumping that submodule pointer there.
 
 ## Layout
@@ -24,7 +24,7 @@
 - CI (`.github/workflows/ci.yml`, Windows and Ubuntu, stable, nightly and 1.80.0; macOS was removed from the matrix and is paused): `cargo fmt --all -- --check` (Linux), `cargo build --lib`, then `cargo build --examples`. The examples step's `if:` is malformed, and root `cargo build --examples` compiles no example crate: they are workspace members but not default members (`cargo metadata` lists only `steamworks` as default), so build one with `cargo build -p <name>` (`chat-example`, `workshop`, `lobby`, `networking-messages`, `game-server`). Ubuntu installs libudev, X11, GL and ALSA dev packages first.
 - CI does not run `cargo test`. Unit tests with `#[test]` exist in several `src/` modules (for example `error.rs`, `networking_types.rs`, `matchmaking.rs`); run them locally. Examples need a running Steam client.
 - Regenerate bindings with `cargo build --features rebuild-bindings` in `steamworks-sys` with `STEAM_SDK_LOCATION=./lib/steam`, or the `Makefile` targets (`windows`, `linux`, `macos`, `local`). The `.github/workflows/rebuild-bindings.yml` workflow is no longer in this repo. The full SDK upgrade is in `updating-steamworks-sdk-version.md`.
-- `steamworks-sys/build.rs` links the Steam library from `$STEAM_SDK_LOCATION/redistributable_bin/<win64|linux64|osx>` (default `steamworks-sys/lib/steam`). At runtime the redistributable (`steam_api64.dll`, `libsteam_api.so`, `libsteam_api.dylib`) must be next to the executable.
+- `steamworks-sys/build.rs` links the Steam library from `$STEAM_SDK_LOCATION/redistributable_bin/<win64|linux64|linux32|osx>` (32-bit Windows uses `redistributable_bin/` itself) (default `steamworks-sys/lib/steam`). At runtime the redistributable (`steam_api64.dll`, `libsteam_api.so`, `libsteam_api.dylib`) must be next to the executable.
 
 ## Conventions
 
